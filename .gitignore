@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# Figuras e malhas calculadas pelos programas
+saida/
+output/
+
+# Notas pessoais, que não vão para o GitHub
+PUBLICAR.md
