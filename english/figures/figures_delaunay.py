@@ -13,7 +13,7 @@ from lawson import lawson
 from orient import orient
 from in_circle import in_circle
 from constrained import constrained_delaunay, crosses
-from terrain import interpolate_rbf, energy
+from terrain import interpolate, energy
 
 logging.getLogger("fontTools").setLevel(logging.ERROR)
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "cm", "font.size": 9, "axes.titlesize": 9,
@@ -51,9 +51,9 @@ def table():
     print("exact volume %.1f" % volume(F)); R = np.array(riverbed(2001))
     for m, n in ((7, 9), (13, 15), (25, 29)):
         for name, (P, T) in meshes(m, n)[3].items():
-            z = elevation(P); s = interpolate_rbf(P, z, T, X)
+            z = elevation(P); s = interpolate(P, z, T, X)
             print(m, n, name, "points", len(P), "tri", len(T), "error %.2f vol %.1f energy %.2e median %.1f dam %.1f" % (
-                np.sqrt(np.mean((s-F)**2)), volume(s), energy(P, z, T), np.median(smallest_angle(P, T)), np.max(interpolate_rbf(P, z, T, R)-elevation(R))), flush=True)
+                np.sqrt(np.mean((s-F)**2)), volume(s), energy(P, z, T), np.median(smallest_angle(P, T)), np.max(interpolate(P, z, T, R)-elevation(R))), flush=True)
 
 def c6_valley():
     P, Q, S, M = meshes(13, 15); fig, ax = plt.subplots(2, 2, figsize=(L, 2.95), layout="constrained")
@@ -63,7 +63,7 @@ def c6_valley():
         a.contourf(gx, gy, s, [-99, LEVEL], colors=["#8DBFE0"], zorder=1); a.contour(gx, gy, s, [LEVEL], colors=[BLUE], linewidths=1, zorder=2)
     a = ax[0, 0]; chart(a, F); a.plot(*np.array(P).T, ".", ms=2.2, color="k", zorder=4); clean(a, "the valley and the measured elevations")
     for a, name, t in zip(ax.ravel()[1:], M, ("sweep triangulation", "Delaunay", "Delaunay with the riverbed")):
-        p, T = M[name]; s = interpolate_rbf(p, elevation(p), T, X); chart(a, s)
+        p, T = M[name]; s = interpolate(p, elevation(p), T, X); chart(a, s)
         a.triplot(*np.array(p).T, T, color="k", lw=.25, alpha=.75, zorder=3); clean(a, t)
         if name == "constrained": a.plot(*np.array(riverbed(26)).T, color=RED, lw=1.2, zorder=4)
     for a in ax.ravel(): a.set_xlim(-.02, 4.02); a.set_ylim(-.02, 2.02)

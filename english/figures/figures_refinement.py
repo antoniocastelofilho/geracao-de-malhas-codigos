@@ -19,7 +19,7 @@ H = lambda x: .012 + .12*(3.55 - x[0])                          # largest radius
 
 def c7_lake():
     P, S = lake(); fig, ax = plt.subplots(2, 2, figsize=(L, 2.35), layout="constrained")
-    V, R = share(P, S, .025); M = [("contour only", *ruppert(P, S, .01)), ("Chew, $h=25$ m", *chew(V, R, .025), R), ("Ruppert, $30^\\circ$", *ruppert(P, S, 30)), ("Ruppert, with a size function", *ruppert(P, S, 30, H))]
+    V, R = share(P, S, .025); M = [("boundary only", *ruppert(P, S, .01)), ("Chew, $h=25$ m", *chew(V, R, .025), R), ("Ruppert, $30^\\circ$", *ruppert(P, S, 30)), ("Ruppert, with a size function", *ruppert(P, S, 30, H))]
     for a, (t, Q, T, s) in zip(ax.ravel(), M):
         print(t, "points", len(Q), "triangles", len(T), "angles %.1f %.1f" % extremes(Q, T)); draw(a, Q, T, s, .25 if len(T) > 1000 else .45); clean(a, t)
     save(fig, "lake")

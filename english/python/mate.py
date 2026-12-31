@@ -16,20 +16,20 @@ class Mate:
         self.prv = np.argsort(self.nxt)
         a, b = self.orig, self.orig[self.nxt]
         N = a.max() + 1
-        there, turn = a * N + b, b * N + a
-        order = np.argsort(there)
-        if (np.diff(there[order]) == 0).any():
+        forward, backward = a * N + b, b * N + a
+        order = np.argsort(forward)
+        if (np.diff(forward[order]) == 0).any():
             raise ValueError("repeated side")
-        k = np.searchsorted(there[order], turn)
+        k = np.searchsorted(forward[order], backward)
         k = order[np.minimum(k, len(order) - 1)]
-        self.mate = np.where(there[k] == turn, k, -1)
+        self.mate = np.where(forward[k] == backward, k, -1)
 
     def rotate(self, h):
         """Next half-edge around the same vertex,
         counterclockwise, or -1."""
         return self.mate[self.prv[h]]
 
-    def unturn(self, h):
+    def rotate_back(self, h):
         """The same, clockwise."""
         m = self.mate[h]
         return -1 if m < 0 else self.nxt[m]
@@ -43,10 +43,10 @@ class Mate:
             k = self.rotate(k)
         if k == h:
             return L, True
-        before, k = [], self.unturn(h)
+        before, k = [], self.rotate_back(h)
         while k >= 0:
             before.append(k)
-            k = self.unturn(k)
+            k = self.rotate_back(k)
         return before[::-1] + L, False
 
     def fans(self):

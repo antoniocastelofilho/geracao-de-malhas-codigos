@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def interpolate_rbf(P, z, T, X):
+def interpolate(P, z, T, X):
     """Piecewise linear interpolant of the values z at the
     points X; outside the triangulation, gives nan."""
     P, X = np.asarray(P), np.asarray(X)

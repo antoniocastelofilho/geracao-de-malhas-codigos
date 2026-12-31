@@ -115,7 +115,7 @@ def mov_belt():
     save(fig, "mov_belt")
 def mov_rod():
     D = le19()["swing"]; fig, ax = plt.subplots(1, 2, figsize=(L, 2.05), layout="constrained")
-    for a, (P, T, X), t in zip(ax, ((D["P"], D["T"], D["X"]), (D["Pt"], D["Tt"], D["Xg"])), ("in the middle of the swing", "a 20°")): a.add_collection(PolyCollection(section3(P, T, .003), fc="#DCEBF5", ec=BLUE, lw=.22)); a.add_collection(PolyCollection(section3(X, D["W"], .003), fc="#F6DCC0", ec=WID, lw=.2)); a.set_xlim(-2.2, 2.); a.set_ylim(-1.78, 1.78); clean(a, t)
+    for a, (P, T, X), t in zip(ax, ((D["P"], D["T"], D["X"]), (D["Pt"], D["Tt"], D["Xg"])), ("in the middle of the swing", "at 20°")): a.add_collection(PolyCollection(section3(P, T, .003), fc="#DCEBF5", ec=BLUE, lw=.22)); a.add_collection(PolyCollection(section3(X, D["W"], .003), fc="#F6DCC0", ec=WID, lw=.2)); a.set_xlim(-2.2, 2.); a.set_ylim(-1.78, 1.78); clean(a, t)
     save(fig, "mov_rod")
 def mov_chimera():
     fig, ax = plt.subplots(1, 3, figsize=(L, 1.55), layout="constrained"); h, a_ = .08, .4

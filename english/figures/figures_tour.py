@@ -117,7 +117,7 @@ def tour_blocks():
     frame(a); save(fig, "tour_blocks")
 def tour_flat():
     D = le()["flats0"]; fig, ax = plt.subplots(2, 2, figsize=(L, 2.75), layout="constrained")
-    for a, k, t in zip(ax.flat, ("contour", "refinement", "front", "quadtree"), ("Delaunay, contour only", "Delaunay refinement", "advancing front", "quadtree")): mesh(a, *D[k], lw=.35); contours(a, lw=.7); frame(a, t)
+    for a, k, t in zip(ax.flat, ("contour", "refinement", "front", "quadtree"), ("Delaunay, boundary only", "Delaunay refinement", "advancing front", "quadtree")): mesh(a, *D[k], lw=.35); contours(a, lw=.7); frame(a, t)
     save(fig, "tour_flat")
 def tour_change():
     M = le(); D = M["moved"]; fig, ax = plt.subplots(1, 3, figsize=(L, 1.85), layout="constrained"); lim = dict(x=(-1.45, 1.45), y=(-1.45, 1.45)); a = ax[0]; mesh(a, D["40"], D["T"], lw=.3); lines(a, D["40"], D["S"], lw=.8); frame(a, "stretch the mesh", **lim)

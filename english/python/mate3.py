@@ -58,13 +58,13 @@ class Mate3:
     def around(self, a, b, i):
         """Cells around the edge ab, in order, starting at
         i, and whether they go all the way around."""
-        def passes(j, output):
+        def passes(j, sense):
             """Face of j with ab, in the given sense."""
             for h in range(self.ini[j], self.ini[j + 1]):
                 f = self.face[h]
                 if a in f and b in f:
-                    k = f.index(output[0])
-                    if f[(k + 1) % len(f)] == output[1]:
+                    k = f.index(sense[0])
+                    if f[(k + 1) % len(f)] == sense[1]:
                         return self.mate[h]
 
         L = []

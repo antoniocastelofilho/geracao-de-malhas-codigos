@@ -73,7 +73,7 @@ def table10():
 
 def c10_ambiguous():
     fig, ax = plt.subplots(1, 3, figsize=(L*.8, 1.4), layout="constrained"); s = [(0, 0), (1, 0), (1, 1), (0, 1)]
-    for a, m, t in zip(ax, (0, 1, 2), ("the ambiguous face", "separates the positive ones", "separates the negative ones")):
+    for a, m, t in zip(ax, (0, 1, 2), ("the ambiguous face", "positives apart", "negatives apart")):
         a.plot(*zip(*(s+s[:1])), color="k", lw=.9)
         for k, p in enumerate(s): a.plot(*p, "o", ms=6, mec=WID if k % 2 else BLUE, mfc="white" if k % 2 else BLUE)
         q = [(.55, 0), (1, .4), (.45, 1), (0, .6)]; a.plot(*zip(*q), "o", ms=3, color=RED, ls="")

@@ -35,18 +35,18 @@ def best_point(E, x, steps=60):
     n = len(x)
     r = 2 * np.linalg.norm(E - x, axis=2).max()
     c, B = np.array(x, float), r * r * np.eye(n)
-    better, y = -np.inf, c
+    best, y = -np.inf, c
     for _ in range(steps):
         q, D = qualities(E, c)
         m = q.argmin()
-        if q[m] > better:
-            better, y = q[m], c
+        if q[m] > best:
+            best, y = q[m], c
         b = B @ D[m]
         b /= np.sqrt(D[m] @ b)
         c = c + b / (n + 1)
         B = n * n / (n * n - 1) * (
             B - 2 / (n + 1) * np.outer(b, b))
-    return y, better
+    return y, best
 
 
 def optimize_mesh(P, T, free, rounds=3):
